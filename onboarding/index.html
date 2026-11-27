@@ -19,7 +19,7 @@
 <body>
 <script>
   /* The Apps Script web app (/exec). Same value as WEB_APP_URL in Code.gs. */
-  var EXEC = 'https://script.google.com/macros/s/AKfycbxa7pYlppyiR8OlBCgI-_SsdOOYCyistFrgtzSBDA_wRikeisWMUkGKSclmxiqYsRY9/exec';
+  var EXEC = 'https://script.google.com/macros/s/AKfycbzj-HHuD87Cd8FC45GMy2cwB4JMDlG9R1ef_hGaJyQ7ZXdHoETCVFHd7t_jX8TrNE5O/exec';
   var t = (new URLSearchParams(location.search).get('t') || '').replace(/[^a-zA-Z0-9]/g, '').slice(0, 64);
   if (t) {
     var f = document.createElement('iframe');
@@ -29,7 +29,7 @@
     document.body.appendChild(f);
   } else {
     document.body.innerHTML = '<div class="msg"><small>Trio Charlotte · VIP Team</small><h1>Use your personal link</h1>' +
-      '<p>Open the link from your orientation email so your progress saves. No email? Text Nour and Ivy.</p></div>';
+      '<p>Open the link from your orientation email so your progress saves. No email? Text your VIP Manager.</p></div>';
   }
 </script>
 </body>
