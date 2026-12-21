@@ -6,5 +6,4 @@
 
 
 **Archived Branches**
-- Host Team Playbook (Archive): https://ivygreenex.github.io/vip/host/
 - Re-Training (One-Time Use): https://ivygreenex.github.io/vip/training/.
