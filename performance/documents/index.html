@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f6">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>VIP Documents · Trio Charlotte</title>
+<link rel="icon" href="https://i.imgur.com/5CGFleg.png">
+<link rel="apple-touch-icon" href="https://i.imgur.com/5CGFleg.png">
+<style>
+  html,body{margin:0;height:100%;background:#f5f5f6}
+  iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block}
+  .load{position:fixed;inset:0;display:grid;place-items:center;font:500 14px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#9a9ea6;transition:opacity .25s}
+  .load.off{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="load" id="load">Loading…</div>
+<script>
+  // Paste the web app's /exec link here (the same one as WEB_APP_URL in Code.gs).
+  var EXEC = 'https://script.google.com/macros/s/AKfycbwfjaKDG6VEgm7mjGbEY6bBvdFEWs4ACGT5t3DVEEtR2sr26oRZmHuyeuA7bR16jB62/exec';
+
+  var t = new URLSearchParams(location.search).get('t') || '';
+  t = t.replace(/[^a-zA-Z0-9]/g, '').slice(0, 64);
+  if (t) document.title = 'Document for signature · Trio Charlotte';
+  var f = document.createElement('iframe');
+  f.src = EXEC + (t ? '?t=' + t : '');
+  f.title = document.title;
+  f.allow = 'clipboard-write';
+  f.onload = function(){ document.getElementById('load').className = 'load off'; };
+  document.body.appendChild(f);
+</script>
+</body>
+</html>
