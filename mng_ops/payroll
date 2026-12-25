@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Trio Payroll</title>
+<meta name="apple-mobile-web-app-title" content="Trio Payroll">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="https://i.imgur.com/5CGFleg.png">
+<link rel="apple-touch-icon" href="https://i.imgur.com/5CGFleg.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #08080a; color: #fff; font: 18px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; padding: 24px; box-sizing: border-box; }
+  img { width: 84px; height: 84px; object-fit: contain; }
+  p { margin: 0; color: #b9bcc4; }
+  a { display: inline-block; background: #fff; color: #08080a; text-decoration: none; font-weight: 600; padding: 15px 34px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<!-- Opens the web app directly instead of in a frame: it needs a Google sign-in, and Google blocks sign-in inside frames. -->
+<main>
+  <img src="https://i.imgur.com/5CGFleg.png" alt="Trio">
+  <p>Opening payroll. Sign in with your Google account if asked.</p>
+  <!-- Web app link (ends in /exec). -->
+  <a id="go" href="https://script.google.com/macros/s/AKfycbzh3O7-pqDI8ezYkvhQkL90W_kjallcfjWdDEo2qekhy57XX5SAMiY5GpRjCERAdUHn/exec">Open payroll</a>
+</main>
+<script>location.replace(document.getElementById('go').href);</script>
+</body>
+</html>
