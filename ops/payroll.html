@@ -1,34 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <title>Trio Payroll</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Trio Payroll">
 <meta name="theme-color" content="#eceef2">
 <link rel="icon" href="https://i.imgur.com/5CGFleg.png">
 <link rel="apple-touch-icon" href="https://i.imgur.com/5CGFleg.png">
 <style>
-  html, body { margin: 0; height: 100%; background: #eceef2; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
-  #help { display: none; position: fixed; inset: 0; z-index: 2; background: #eceef2; color: #14161b; font: 18px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; padding: 24px; box-sizing: border-box; }
-  #help a { background: #14161b; color: #fff; text-decoration: none; font-weight: 600; padding: 15px 34px; border-radius: 10px; }
+  html,body{margin:0;height:100%;background:#eceef2}
+  iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block}
+  .load{position:fixed;inset:0;display:grid;place-items:center;font:500 16px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#5f6776}
 </style>
 </head>
 <body>
-<!-- Web app link (ends in /exec): in two places below. -->
-<iframe src="https://script.google.com/macros/s/AKfycbzh3O7-pqDI8ezYkvhQkL90W_kjallcfjWdDEo2qekhy57XX5SAMiY5GpRjCERAdUHn/exec" title="Trio Payroll" allow="clipboard-write"></iframe>
-<div id="help">
-  <div>Sign in to Google to see payroll.</div>
-  <a href="https://script.google.com/macros/s/AKfycbzh3O7-pqDI8ezYkvhQkL90W_kjallcfjWdDEo2qekhy57XX5SAMiY5GpRjCERAdUHn/exec">Open payroll</a>
-</div>
+<div class="load" id="load">Loading…</div>
 <script>
-  // The app says when it has loaded. If it hasn't, he needs to sign in, and Google only allows that on its own page.
-  var help = document.getElementById('help'), t = setTimeout(function () { help.style.display = 'flex'; }, 8000);
-  addEventListener('message', function (e) { if (e.data === 'trio-payroll-ready') { clearTimeout(t); help.style.display = 'none'; } });
+  // The script's deployment ID comes from the link: .../ops/payroll#DEPLOYMENT_ID
+  // Don't write it in this file. The repo is public, and the ID is all anyone needs to open payroll.
+  var id = location.hash.slice(1).replace(/[^A-Za-z0-9_-]/g, '');
+  try { if (id) localStorage.setItem('trioPayroll', id); else id = localStorage.getItem('trioPayroll') || ''; } catch (e) {}
+
+  if (id) {
+    var f = document.createElement('iframe');
+    f.src = 'https://script.google.com/macros/s/' + id + '/exec';
+    f.title = document.title;
+    f.allow = 'clipboard-write';
+    f.onload = function () { document.getElementById('load').style.display = 'none'; };
+    document.body.appendChild(f);
+  } else {
+    document.getElementById('load').textContent = 'Open payroll with the full link Ivy sent you.';
+  }
 </script>
 </body>
 </html>
