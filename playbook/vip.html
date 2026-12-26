@@ -27,6 +27,15 @@
   if (app) q.push('app=1');
   if (/[?&]add\b/.test(location.search)) q.push('add=1');
   document.getElementById('app').src = EXEC + (q.length ? '?' + q.join('&') : '');
+  // Keeps the Playbook's settings (tour seen, night mode, etc.) on this page, since phones often clear storage inside Google's frame.
+  var KEYS = ['trio_tour','trio_a2hs','trio_night','trio_seen','trio_recent','trio_vip_role'];
+  window.addEventListener('message', function(e){
+    var d = e.data; if (!d || !d.trio) return;
+    try {
+      if (d.trio === 'set' && KEYS.indexOf(d.k) !== -1){ if (d.v === null) localStorage.removeItem('pb_' + d.k); else localStorage.setItem('pb_' + d.k, String(d.v).slice(0, 20000)); }
+      if (d.trio === 'hello' && e.source){ var out = {}; KEYS.forEach(function(k){ var v = localStorage.getItem('pb_' + k); if (v !== null) out[k] = v; }); e.source.postMessage({ trio:'state', data:out }, '*'); }
+    } catch (err) {}
+  });
 </script>
 </body>
 </html>
