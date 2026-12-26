@@ -13,30 +13,20 @@
 <link rel="apple-touch-icon" href="https://i.imgur.com/5CGFleg.png">
 <style>
   html, body { margin: 0; height: 100%; background: #1a1826; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
-  #a2hs { position: fixed; left: 12px; right: 12px; top: calc(10px + env(safe-area-inset-top)); z-index: 5; display: none; align-items: center; gap: 12px;
-    padding: 12px 12px 12px 14px; border-radius: 18px; color: #f3f1fb; font: 13px/1.35 -apple-system, system-ui, sans-serif;
-    background: rgba(34,31,52,.72); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
-    border: 1px solid rgba(255,255,255,.14); box-shadow: 0 12px 30px rgba(0,0,0,.4); }
-  #a2hs img { width: 36px; height: 36px; border-radius: 9px; flex: none; }
-  #a2hs b { display: block; font-size: 14px; }
-  #a2hs span { color: #b3afcf; }
-  #a2hs button { margin-left: auto; flex: none; background: rgba(255,255,255,.1); color: #f3f1fb; border: 0; border-radius: 999px; padding: 7px 12px; font: 600 12px -apple-system, system-ui, sans-serif; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #1a1826; }
 </style>
 </head>
 <body>
-<!-- Web app link (ends in /exec). -->
-<iframe src="https://script.google.com/macros/s/AKfycbwjY51ssxa6rHVHot88fspGFDFE2w8GEjmxiwdmjop5u9ET8M3xRRnLRM2dJoj-dGbLSg/exec" title="VIP Playbook" allow="clipboard-write"></iframe>
-<!-- iPhone: one-time tip to add the playbook to the Home Screen. -->
-<div id="a2hs"><img src="https://i.imgur.com/5CGFleg.png" alt=""><div><b>Add to Home Screen</b><span>Tap Share, then "Add to Home Screen"</span></div><button type="button" id="a2hsX">Got it</button></div>
+<iframe id="app" title="VIP Playbook" allow="clipboard-write"></iframe>
 <script>
-  (function(){
-    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), app = navigator.standalone === true, done = false;
-    try { done = localStorage.getItem('trio_a2hs') === '1'; } catch (e) {}
-    if (!ios || app || done) return;
-    var b = document.getElementById('a2hs'); b.style.display = 'flex';
-    document.getElementById('a2hsX').onclick = function(){ b.style.display = 'none'; try { localStorage.setItem('trio_a2hs', '1'); } catch (e) {} };
-  })();
+  // Playbook web app link (ends in /exec).
+  var EXEC = 'https://script.google.com/macros/s/AKfycbwjY51ssxa6rHVHot88fspGFDFE2w8GEjmxiwdmjop5u9ET8M3xRRnLRM2dJoj-dGbLSg/exec';
+  // Tells the Playbook whether it was opened from the Home Screen, and passes ?add through.
+  var app = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  var q = [];
+  if (app) q.push('app=1');
+  if (/[?&]add\b/.test(location.search)) q.push('add=1');
+  document.getElementById('app').src = EXEC + (q.length ? '?' + q.join('&') : '');
 </script>
 </body>
 </html>
